@@ -175,8 +175,9 @@ awkward trade for a metric you are going to put in a board deck.
 Limelit Open takes the other side of it:
 
 - **Your infrastructure.** Prompts, competitors and every answer live in a
-  SQLite file you own. Nothing leaves the box except the calls to the engines
-  (made through Limelit Cloud when you use the free allowance).
+  SQLite file you own. Measurement sends prompts to the configured providers,
+  via Limelit Cloud when you use the free allowance. Cloud upgrade and sync
+  also upload stored measurement data when used.
 - **Your keys, your bill.** Bring your own provider keys. There is no pricing,
   no credits and no markup anywhere in this project, and no per-seat tax on
   looking at your own data. To try it first without buying any key, a free
@@ -262,7 +263,8 @@ import your Cloud prompts and competitors instead of the starter set (the
 Prompts page has the same button later). After a run, the Competitors page
 suggests the sites your answers cite most.
 
-Nothing is spent before you press Run. When the free allowance runs out, the
+Automatic measurements are off by default. With scheduling enabled, measurements
+can start without pressing Run. When the free allowance runs out, the
 failed answers say so; add your own key to keep going.
 
 ### 3. Press Run
@@ -389,7 +391,7 @@ A **target** is one way of asking one engine, written
 
 ```
 chatgpt:openai:gpt-5.5:online     ChatGPT's model through OpenAI's API, web search on
-chatgpt:dataforseo:online         chatgpt.com as a user sees it, through a scraper
+chatgpt:limelit                   ChatGPT's consumer surface through the Limelit Cloud relay
 claude:anthropic:online
 perplexity:perplexity:sonar
 gemini:google:online
@@ -431,8 +433,10 @@ plain error rather than a wizard nobody can submit.
 
 ## Configuration
 
-`limelit.yaml` holds what to track. It is meant to be committed and diffed, so
-it never holds a key.
+`limelit.yaml` can set the schedule and daily ceiling. It is meant to be committed and diffed, so
+it never holds a key. `limelit serve` checks the tracking fields shown below
+at startup but does not import them. Set up the brand, competitors, and targets
+in the dashboard so they are saved in SQLite.
 
 ```yaml
 property:
@@ -647,8 +651,8 @@ Not to start. One API key gets you running. Scrapers are what you add when you
 want the consumer surface or the Google AI surfaces, which have no API.
 
 **Does any of my data leave my machine?**
-Only the prompt text, in the calls to the engines and scrapers you configure.
-Answers, mentions, citations and usage stay in your SQLite file.
+Measurement sends prompts to the configured providers. A Cloud upgrade or
+enabled Cloud sync also sends stored answers, mentions, and citations to Limelit Cloud.
 
 **Can I track more than one brand?**
 Not in v0.1, which is one property per instance. Run several instances, or use
