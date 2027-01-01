@@ -22,7 +22,7 @@ Examples:
 
 ```
 chatgpt:openai:gpt-5.5:online     # ChatGPT's model through OpenAI's API, web search on
-chatgpt:dataforseo:online         # chatgpt.com as a user sees it, through a scraper
+chatgpt:limelit                   # ChatGPT's consumer surface through the Limelit Cloud relay
 claude:anthropic:online
 perplexity:perplexity:sonar
 gemini:google:online
